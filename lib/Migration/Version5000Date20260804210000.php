@@ -46,7 +46,7 @@ class Version5000Date20260804210000 extends SimpleMigrationStep {
 			$table->addColumn('session_id', Types::BIGINT, ['unsigned' => true]);
 			$table->addColumn('user_uid', Types::STRING, ['length' => 64]);
 			$table->addColumn('display_name', Types::STRING, ['length' => 255]);
-			$table->addColumn('present', Types::BOOLEAN, ['default' => true]);
+			$table->addColumn('present', Types::BOOLEAN, ['notnull' => false, 'default' => true]);
 			$table->addColumn('checked_at', Types::DATETIME, []);
 			$table->addUniqueIndex(['session_id', 'user_uid'], 'leg_attendance_session_user_uk');
 			$table->addIndex(['session_id', 'present'], 'leg_attendance_present_idx'); $changed = true;
