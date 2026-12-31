@@ -64,7 +64,7 @@ class Version3000Date20260804160000 extends SimpleMigrationStep {
 			$table->addColumn('kind', Types::STRING, ['length' => 32]);
 			$table->addColumn('starts_on', Types::DATE, []);
 			$table->addColumn('ends_on', Types::DATE, []);
-			$table->addColumn('active', Types::BOOLEAN, ['default' => true]);
+			$table->addColumn('active', Types::BOOLEAN, ['notnull' => false, 'default' => true]);
 			$table->addColumn('created_by', Types::STRING, ['length' => 64]);
 			$table->addColumn('created_at', Types::DATETIME, []);
 			$table->addColumn('updated_at', Types::DATETIME, []);

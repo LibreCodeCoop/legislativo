@@ -20,6 +20,7 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR
 - `DTOs/` com objetos tipados para criação de matérias e sessões
 
 ### Corrigido
+- Instalação no Nextcloud 32, que recusava as colunas booleanas obrigatórias
 - Formatação inconsistente em `VotingService` — métodos denfificados
 - `proceedBatch()` — código comprimido em uma linha expandido para legibilidade
 - `publicGet()` — código comprimido expandido

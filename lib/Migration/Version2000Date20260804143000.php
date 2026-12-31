@@ -42,7 +42,7 @@ class Version2000Date20260804143000 extends SimpleMigrationStep {
 		$proceedings = $schema->getTable('leg_proceedings');
 		foreach ([
 			'deadline_days' => [Types::SMALLINT, ['unsigned' => true, 'notnull' => false]],
-			'business_days' => [Types::BOOLEAN, ['default' => true]],
+			'business_days' => [Types::BOOLEAN, ['notnull' => false, 'default' => true]],
 			'created_at' => [Types::DATETIME, ['notnull' => false]],
 		] as $name => [$type, $definition]) {
 			if (!$proceedings->hasColumn($name)) {
