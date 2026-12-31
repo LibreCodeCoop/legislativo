@@ -65,7 +65,6 @@ jobs:
   nextcloud-compat:
     name: Nextcloud ${{ matrix.nextcloud }} / PHP ${{ matrix.php }}
     runs-on: ubuntu-latest
-    continue-on-error: true
     strategy:
       fail-fast: false
       matrix:
@@ -114,4 +113,7 @@ jobs:
           php nextcloud/occ app:enable legislativo
 
       - name: Verify installation
-        run: php nextcloud/occ migrations:status legislativo
+        run: |
+          # migrations:status só existe com o modo debug ligado.
+          php nextcloud/occ config:system:set debug --type=boolean --value=true
+          php nextcloud/occ migrations:status legislativo

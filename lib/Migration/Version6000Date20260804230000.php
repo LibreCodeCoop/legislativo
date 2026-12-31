@@ -30,7 +30,7 @@ class Version6000Date20260804230000 extends SimpleMigrationStep {
 			$table->addColumn('role',Types::STRING,['length'=>64,'default'=>'vereador']);
 			$table->addColumn('seat_number',Types::SMALLINT,['unsigned'=>true,'notnull'=>false]);
 			$table->addColumn('term_start',Types::DATE,[]); $table->addColumn('term_end',Types::DATE,[]);
-			$table->addColumn('active',Types::BOOLEAN,['default'=>true]);
+			$table->addColumn('active',Types::BOOLEAN,['notnull'=>false,'default'=>true]);
 			$table->addColumn('created_at',Types::DATETIME,[]); $table->addColumn('updated_at',Types::DATETIME,[]);
 			$table->addUniqueIndex(['user_uid'],'leg_parliamentarian_user_uk'); $table->addIndex(['active','display_name'],'leg_parliamentarian_active_idx'); $changed=true;
 		}

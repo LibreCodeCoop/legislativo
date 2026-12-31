@@ -96,7 +96,7 @@ class Version1000Date20260804120000 extends SimpleMigrationStep {
 			$table->addColumn('matter_id', Types::BIGINT, ['unsigned' => true]);
 			$table->addColumn('voter_uid', Types::STRING, ['length' => 64]);
 			$table->addColumn('choice', Types::STRING, ['length' => 16]);
-			$table->addColumn('secret', Types::BOOLEAN, ['default' => false]);
+			$table->addColumn('secret', Types::BOOLEAN, ['notnull' => false, 'default' => false]);
 			$table->addColumn('cast_at', Types::DATETIME, []);
 			$table->addUniqueIndex(['session_id', 'matter_id', 'voter_uid'], 'leg_votes_cast_uk');
 			$table->addIndex(['session_id', 'matter_id'], 'leg_votes_result_idx');
